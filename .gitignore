@@ -1,0 +1,11 @@
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+previous-brand/
+.vercel/
+.env*
+!.env.example
+*.log
+*.pem
+.DS_Store
