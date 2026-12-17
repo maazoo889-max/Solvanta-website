@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { company, services, works, contact } from "./data";
-import { Logo, Address, Drawing } from "./sections";
+import { company, divisions, works, contact } from "./data";
+import { Logo, Address, Drawing, ProfileLink } from "./sections";
 
 export function Entrance() {
   const [skip, set] = useState(false);
@@ -36,6 +36,7 @@ export function Navigation() {
     ["/about", "About Us"],
     ["/services", "Services"],
     ["/projects", "Our Projects"],
+    ["/hse", "HSE & Quality"],
     ["/contact", "Contact Us"],
   ];
   const toggle = useRef<HTMLButtonElement>(null);
@@ -78,64 +79,6 @@ export function Navigation() {
     </header>
   );
 }
-export function ServiceIndex() {
-  const [active, set] = useState(0);
-  const item = services[active];
-  useEffect(() => {
-    const sync = () => {
-      const n = Number(location.hash.split("#service-")[1]);
-      if (services[n]) set(n);
-    };
-    sync();
-    window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
-  }, []);
-  return (
-    <section id="services" className={"services tone" + active}>
-      <div className="material" aria-hidden="true">
-        <img key={active} src={"/images/" + item[1] + ".jpg"} alt="" />
-      </div>
-      <div className="spread">
-        <h2 className="label">02 / Our Services</h2>
-        <span>
-          Subject to applicable licensing, permissions and agreed project scope.
-        </span>
-      </div>
-      <div className="serviceBody">
-        <div>
-          {services.map(([title], i) => (
-            <button
-              id={"service-" + i}
-              className="service"
-              key={title}
-              aria-pressed={i === active}
-              onPointerEnter={(e) => {
-                if (e.pointerType === "mouse") set(i);
-              }}
-              onFocus={() => set(i)}
-              onClick={() => set(i)}
-            >
-              <small>0{i + 1}</small>
-              {title}
-              <span>↗</span>
-            </button>
-          ))}
-        </div>
-        <div className="study" aria-live="polite">
-          <div className="studyPhoto">
-            <img
-              key={item[1]}
-              src={"/images/" + item[1] + ".jpg"}
-              alt={item[0] + " concept"}
-            />
-            <strong key={active}>0{active + 1}</strong>
-          </div>
-          <p key={item[0]}>{item[2]}</p>
-        </div>
-      </div>
-    </section>
-  );
-}
 export function Gallery() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [current, set] = useState(0);
@@ -147,15 +90,17 @@ export function Gallery() {
   return (
     <section id="projects" className="exhibition">
       <div className="spread">
-        <h2 className="label">04 / Our Projects</h2>
-        <span>Sample projects · Illustrative imagery</span>
+        <h2 className="label">Projects / Typical scopes</h2>
+        <span>
+          Illustrative examples only. No completed SOLVANTA projects are shown.
+        </span>
       </div>
       <div className="track">
         {works.map(([title, img, type], i) => (
           <article className="frame" key={title}>
             <img
-              src={"/images/" + img + ".jpg"}
-              alt={title + " architectural study"}
+              src={"/images/" + img + ".webp"}
+              alt={title + " illustration"}
             />
             <div className="frameText">
               <small>Sample / {type}</small>
@@ -168,7 +113,7 @@ export function Gallery() {
                   dialog.current?.showModal();
                 }}
               >
-                View study <span>↗</span>
+                Explore scope <span>↗</span>
               </button>
             </div>
             <strong>0{i + 1}</strong>
@@ -197,8 +142,11 @@ export function Gallery() {
         }}
       >
         <div key={current} aria-live="polite">
-          <img src={"/images/" + item[1] + ".jpg"} alt={item[0] + " concept"} />
-          <small>Sample project / {item[2]}</small>
+          <img
+            src={"/images/" + item[1] + ".webp"}
+            alt={item[0] + " concept"}
+          />
+          <small>Illustration / {item[2]}</small>
           <h3 id="studyTitle">{item[0]}</h3>
           <p>{item[3]}</p>
         </div>
@@ -209,13 +157,13 @@ export function Gallery() {
           ×
         </button>
         <div className="studySteps">
-          <button aria-label="Previous study" onClick={() => step(-1)}>
+          <button aria-label="Previous scope" onClick={() => step(-1)}>
             ←
           </button>
           <small>
             0{current + 1} / 0{works.length}
           </small>
-          <button aria-label="Next study" onClick={() => step(1)}>
+          <button aria-label="Next scope" onClick={() => step(1)}>
             →
           </button>
         </div>
@@ -224,64 +172,79 @@ export function Gallery() {
   );
 }
 export function Enquiry() {
-  const [draft, set] = useState("");
+  const [division, setDivision] = useState("");
+  const [draft, setDraft] = useState("");
+  const [status, setStatus] = useState("");
+  const result = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    function preset() {
+      const match = location.hash.match(/^#division-([01])$/);
+      if (!match) return;
+      setDivision(divisions[Number(match[1])].title);
+      setDraft("");
+      setStatus("");
+      document
+        .getElementById("contact")
+        ?.scrollIntoView({ behavior: "instant" });
+    }
+    preset();
+    window.addEventListener("hashchange", preset);
+    return () => window.removeEventListener("hashchange", preset);
+  }, []);
   return (
     <section id="contact" className="contact gridpaper">
-      <div className="label">06 / Contact Us</div>
+      <div className="label">Contact Us</div>
       <h2>
-        Let’s Build a Reliable <b>Partnership.</b>
+        Discuss your <b>project.</b>
       </h2>
       <div className="contactBody">
         <aside>
           <h3>{company}</h3>
           <Address />
           <p>
-            Trade Licence Number: 1675622
-            <br />
-            Dubai Department of Economy and Tourism.
+            For tenders and prequalification, include the project location,
+            scope and submission deadline.
           </p>
+          <ProfileLink />
         </aside>
         <form
-          onInput={() => set("")}
+          onInput={() => {
+            setDraft("");
+            setStatus("");
+          }}
           onSubmit={(e) => {
             e.preventDefault();
-            const data = new FormData(e.currentTarget);
-            const text = Array.from(
-              data,
-              ([k, v]) => k + ": " + String(v).trim(),
-            ).join("\n");
-            set(text);
-            if (contact.email)
-              window.location.href =
-                "mailto:" +
-                contact.email +
-                "?subject=Project%20enquiry&body=" +
-                encodeURIComponent(text);
+            const fields = Array.from(
+              new FormData(e.currentTarget),
+              ([k, v]) => [k, String(v).trim()],
+            ).filter(([, v]) => v);
+            setDraft(fields.map(([k, v]) => k + ": " + v).join("\n"));
+            requestAnimationFrame(() => result.current?.focus());
           }}
         >
           <label>
-            Your name
+            Full name
             <input
               name="Name"
               required
-              pattern={".*\\S.*"}
               autoComplete="name"
-              maxLength={100}
-            />
-          </label>
-          <label>
-            Email address
-            <input
-              name="Email"
-              required
-              type="email"
-              autoComplete="email"
-              maxLength={130}
+              maxLength={80}
+              pattern={".*\\S.*"}
             />
           </label>
           <label>
             Company (optional)
-            <input name="Company" autoComplete="organization" maxLength={110} />
+            <input name="Company" autoComplete="organization" maxLength={100} />
+          </label>
+          <label>
+            Email address
+            <input
+              type="email"
+              name="Email"
+              autoComplete="email"
+              required
+              maxLength={120}
+            />
           </label>
           <label>
             Phone (optional)
@@ -289,65 +252,140 @@ export function Enquiry() {
               name="Phone"
               autoComplete="tel"
               type="tel"
-              pattern={"[+0-9 \\(\\)\\-]{7,24}"}
+              maxLength={24}
+              onChange={(e) =>
+                e.target.setCustomValidity(
+                  !e.target.value ||
+                    (/^[+0-9 ()-]+$/.test(e.target.value) &&
+                      /^\d{7,15}$/.test(e.target.value.replace(/\D/g, "")))
+                    ? ""
+                    : "Enter a phone number with 7 to 15 digits.",
+                )
+              }
             />
+          </label>
+          <label className="full">
+            Division
+            <select
+              name="Division"
+              value={division}
+              required
+              onChange={(e) => setDivision(e.target.value)}
+            >
+              <option value="" disabled>
+                Select a division
+              </option>
+              {divisions.map((d) => (
+                <option key={d.title}>{d.title}</option>
+              ))}
+              <option>Both divisions</option>
+              <option>General enquiry</option>
+            </select>
           </label>
           <label>
             Project location
             <input
               name="Location"
               required
+              maxLength={120}
               pattern={".*\\S.*"}
-              maxLength={140}
             />
           </label>
           <label>
-            Service
-            <select name="Service" defaultValue="" required>
-              <option value="" disabled>
-                Select a service
-              </option>
-              {services.map(([n]) => (
-                <option key={n}>{n}</option>
-              ))}
-              <option>Other</option>
+            Enquiry type
+            <select name="Enquiry">
+              <option>Request a quotation</option>
+              <option>Tender invitation</option>
+              <option>Prequalification</option>
+              <option>Business partnership</option>
+              <option>General enquiry</option>
             </select>
           </label>
           <label className="full">
-            Project description
+            Project scope
             <textarea
               required
-              rows={3}
+              name="Scope"
+              rows={4}
               maxLength={950}
-              name="Brief"
+              placeholder="Describe the work, approximate quantities and key dates."
               onChange={(e) =>
                 e.target.setCustomValidity(
-                  e.target.value.trim() ? "" : "Enter project details.",
+                  e.target.value.trim() ? "" : "Describe the project scope.",
                 )
               }
             />
           </label>
           <div className="full">
             <p>
-              {contact.email
-                ? "This form opens an email draft. Review and send it in your mail app, or email info@solvanta.ae directly."
-                : "Draft only. The enquiry inbox is not connected. Your details stay in this browser."}
+              Review your enquiry before opening email or WhatsApp. This form
+              does not send or store submissions on a server.
             </p>
             <button className="magnetic textLink">
-              {contact.email ? "Open email" : "Prepare enquiry"} <span>↗</span>
+              Review enquiry <span>→</span>
             </button>
           </div>
           {draft && (
-            <div className="full" role="status">
-              If your email app didn’t open, copy the draft below. No message
-              was sent by the website.
+            <div className="full draft" ref={result} tabIndex={-1}>
+              <h3>Review your enquiry</h3>
               <textarea
+                aria-label="Enquiry preview"
                 readOnly
-                rows={8}
-                aria-label="Enquiry draft"
                 value={draft}
-                onFocus={(e) => e.target.select()}
+                rows={9}
+                onFocus={(e) => e.currentTarget.select()}
               />
+              <p>
+                {contact.whatsapp
+                  ? "Check your message before sending."
+                  : "WhatsApp opens a recipient picker. Confirm the intended recipient before sharing your information."}
+              </p>
+              <div className="sendOptions">
+                <a
+                  className="textLink"
+                  href={
+                    "mailto:" +
+                    contact.email +
+                    "?subject=" +
+                    encodeURIComponent("Project enquiry — " + division) +
+                    "&body=" +
+                    encodeURIComponent(draft)
+                  }
+                >
+                  Open email ↗
+                </a>
+                <a
+                  className="textLink"
+                  target="_blank"
+                  rel="noreferrer"
+                  href={
+                    "https://wa.me/" +
+                    contact.whatsapp +
+                    "?text=" +
+                    encodeURIComponent(draft)
+                  }
+                >
+                  {contact.whatsapp ? "Chat on WhatsApp" : "Share via WhatsApp"}{" "}
+                  ↗
+                </a>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(draft);
+                      setStatus("Enquiry copied.");
+                    } catch {
+                      result.current?.querySelector("textarea")?.select();
+                      setStatus(
+                        "Select Copy in your browser to copy the draft.",
+                      );
+                    }
+                  }}
+                >
+                  Copy text
+                </button>
+              </div>
+              <p role="status">{status}</p>
             </div>
           )}
         </form>

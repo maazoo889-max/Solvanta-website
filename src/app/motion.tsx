@@ -34,24 +34,6 @@ export default function Motion() {
       window.addEventListener("scroll", mark, opts);
       mark();
     }
-    all(".sheet").forEach((sheet) => {
-      const range = sheet.querySelector("input")!;
-      const btn = sheet.closest(".plate")!.querySelector("button")!;
-      const manual = (value: number) => {
-        sheet.classList.add("manual");
-        sheet.style.setProperty("--fraction", value + "%");
-        range.value = String(value);
-        btn.setAttribute("aria-pressed", String(value === 0));
-        btn.textContent =
-          value === 0 ? "Show photograph ↔" : "Compare drawing ↔";
-      };
-      range.addEventListener("input", () => manual(range.valueAsNumber), opts);
-      btn.addEventListener(
-        "click",
-        () => manual(btn.getAttribute("aria-pressed") === "true" ? 100 : 0),
-        opts,
-      );
-    });
     const track = query(".track");
     const frames = all(".frame");
     let pin: ScrollTrigger | undefined;
@@ -132,54 +114,6 @@ export default function Motion() {
           });
           exit.to(".heroCopy", { autoAlpha: 0, yPercent: -12, duration: 1 }, 0);
         }
-        all(".plate").forEach((plate) => {
-          const paths = plate.querySelectorAll<SVGPathElement>("path");
-          paths.forEach((path) => {
-            const length = path.getTotalLength();
-            gsap.set(path, {
-              strokeDasharray: length,
-              strokeDashoffset: length,
-            });
-          });
-          const desktop = innerWidth >= 960;
-          const drawing = gsap.timeline({
-            scrollTrigger: {
-              trigger: plate,
-              refreshPriority: plate.id === "blueprint" ? 3 : 1,
-              pin: desktop,
-              start: desktop ? pinStart : "top 85%",
-              end: desktop ? "+=120%" : "bottom 35%",
-              scrub: 0.45,
-              invalidateOnRefresh: true,
-            },
-          });
-          const sheet = plate.querySelector<HTMLElement>(".sheet")!;
-          const range = sheet.querySelector("input")!;
-          const wipe = { progress: 0 };
-          const paint = () => {
-            if (sheet.classList.contains("manual")) return;
-            sheet.style.setProperty("--fraction", wipe.progress + "%");
-            range.value = String(Math.round(wipe.progress));
-          };
-          paint();
-          drawing
-            .to(paths, {
-              strokeDashoffset: 0,
-              duration: 0.45,
-              stagger: { amount: 0.18 },
-              ease: "none",
-            })
-            .to(
-              wipe,
-              {
-                progress: 100,
-                onUpdate: paint,
-                duration: 0.42,
-                ease: "power2.inOut",
-              },
-              0.54,
-            );
-        });
         all(".manifesto h2,.manifesto p,.overview>div").forEach((el) =>
           gsap.from(el, {
             y: 28,
@@ -205,25 +139,22 @@ export default function Motion() {
             },
           ),
         );
-        all(".contact h2, footer .brand,.service,.contact label").forEach(
-          (el) =>
-            gsap.fromTo(
-              el,
-              { clipPath: "inset(100% 0% 0% 0%)", y: 20 },
-              {
-                clipPath: "inset(0% 0% 0% 0%)",
-                y: 0,
-                duration: 0.85,
-                ease: "power3.out",
-                scrollTrigger: { trigger: el, start: "top 98%", once: true },
-              },
-            ),
+        all(
+          ".contact h2, footer .brand,.divisionImage,.safety h2,.contact label",
+        ).forEach((el) =>
+          gsap.fromTo(
+            el,
+            { clipPath: "inset(100% 0% 0% 0%)", y: 20 },
+            {
+              clipPath: "inset(0% 0% 0% 0%)",
+              y: 0,
+              duration: 0.85,
+              ease: "power3.out",
+              scrollTrigger: { trigger: el, start: "top 98%", once: true },
+            },
+          ),
         );
         return () => {
-          all(".sheet:not(.manual)").forEach((sheet) => {
-            sheet.style.removeProperty("--fraction");
-            sheet.querySelector("input")!.value = "100";
-          });
           smooth.destroy();
           lenis = undefined;
         };
@@ -272,22 +203,6 @@ export default function Motion() {
         const title = query(".heroCopy h1");
         const titleX = title && gsap.quickTo(title, "x", { duration: 1.15 });
         const titleY = title && gsap.quickTo(title, "y", { duration: 1.15 });
-        const photo = query(".studyPhoto");
-        const tiltX =
-          photo && gsap.quickTo(photo, "rotationX", { duration: 0.65 });
-        const tiltY =
-          photo && gsap.quickTo(photo, "rotationY", { duration: 0.65 });
-        const flatten = () => {
-          tiltX?.(0);
-          tiltY?.(0);
-        };
-        function tilt(e: PointerEvent) {
-          const box = photo!.getBoundingClientRect();
-          tiltX?.((0.5 - (e.clientY - box.top) / box.height) * 8);
-          tiltY?.(((e.clientX - box.left) / box.width - 0.5) * 10);
-        }
-        photo?.addEventListener("pointermove", tilt);
-        photo?.addEventListener("pointerleave", flatten);
         const dx = hero && gsap.quickTo(hero, "x", { duration: 0.85 }),
           dy = hero && gsap.quickTo(hero, "y", { duration: 0.85 });
         let magnet: HTMLElement | null = null;
@@ -328,8 +243,6 @@ export default function Motion() {
         return () => {
           reset();
           document.removeEventListener("pointermove", follow);
-          photo?.removeEventListener("pointermove", tilt);
-          photo?.removeEventListener("pointerleave", flatten);
           document.removeEventListener("pointerleave", reset);
           window.removeEventListener("scroll", reset);
         };

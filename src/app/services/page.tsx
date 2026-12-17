@@ -1,8 +1,8 @@
-import { ServiceIndex } from "../interactive";
+import { ServiceIndex } from "../sections";
 export const metadata = {
   title: "Services",
   description:
-    "Explore contracting, civil works, solar trackers, PV module installation and site support.",
+    "Explore UAE mechanical and electrical installation, solar PV and tracker assembly, electrical infrastructure and civil contracting.",
 };
 export default function Page() {
   return (

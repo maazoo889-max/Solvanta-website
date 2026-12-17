@@ -17,7 +17,7 @@ export const metadata = {
     template: "%s | SOLVANTA CONTRACTING L.L.C.",
   },
   description:
-    "Dubai-based SOLVANTA CONTRACTING L.L.C. provides general contracting, civil works, solar installation and project support in the UAE.",
+    "Contact SOLVANTA CONTRACTING L.L.C., a Dubai building contractor, about solar projects, mechanical and electrical installation and civil contracting in the UAE.",
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

@@ -15,7 +15,7 @@ const site=<Shell><Home/></Shell>;`;
 const options = {
   bundle: true,
   jsx: "automatic",
-  define: { "process.env.NODE_ENV": '"production"' },
+  define: { "process.env.NODE_ENV": '"production"', "process.env.SOLVANTA_STANDALONE": '"true"' },
   plugins: [
     {
       name: "standalone-paths",
@@ -30,9 +30,11 @@ const options = {
                 'const usePathname=()=>"/";',
               )
               .replaceAll('"/images/', '"images/')
+              .replaceAll('"/company-profile.pdf"', '"company-profile.pdf"')
+              .replaceAll('"/contact#division-"','"#division-"')
               .replaceAll('"/logo.webp"', '"images/logo.webp"')
               .replaceAll('"/services#service-"','"#service-"')
-              .replace(/"\/(about|services|contact|projects)"/g, '"#$1"')
+              .replace(/"\/(about|services|contact|projects|hse)"/g, '"#$1"')
               .replaceAll('"/"', '"#home"'),
           };
         });
@@ -67,6 +69,7 @@ await build({
 await mkdir("../images", { recursive: true });
 for(const name of await readdir("public/images")) if(/\.(webp|jpg)$/.test(name))await copyFile("public/images/"+name,"../images/"+name);
 await copyFile("public/logo.webp","../images/logo.webp");
+await copyFile("public/company-profile.pdf","../company-profile.pdf");
 let css="";
 for(const name of ["montserrat","inter"]) {
   const font = name + "-latin-wght-normal.woff2";
@@ -96,7 +99,7 @@ await writeFile(
   `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SOLVANTA CONTRACTING L.L.C. | Dubai, UAE</title>
-<meta name="description" content="Explore SOLVANTA contracting, civil works and solar installation in the UAE.">
+<meta name="description" content="SOLVANTA mechanical and electrical installation, solar energy and civil contracting in the UAE.">
 <link rel="stylesheet" href="style.css"><script src="script.js" defer></script></head>
 <body><div id="site">${markup}</div></body></html>`,
 );

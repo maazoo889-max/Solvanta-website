@@ -1,4 +1,11 @@
-import { company, contact } from "./data";
+import {
+  company,
+  contact,
+  principles,
+  divisions,
+  scope,
+  registration,
+} from "./data";
 export function Logo() {
   return (
     <span className="company-logo">
@@ -35,151 +42,208 @@ export function Address() {
     </address>
   );
 }
-export function Drawing({ tower = false }: { tower?: boolean }) {
+
+export function ProfileLink() {
+  return (
+    <a
+      className="profileLink"
+      href="/company-profile.pdf"
+      download="SOLVANTA-Company-Profile.pdf"
+    >
+      Download company profile <span>PDF ↓</span>
+    </a>
+  );
+}
+export function Drawing() {
   return (
     <svg
       className="drawing"
-      viewBox={tower ? "0 0 832 466" : "0 0 1774 887"}
+      viewBox="0 0 1200 600"
+      aria-hidden="true"
       fill="none"
       stroke="currentColor"
-      aria-hidden="true"
     >
-      {tower ? (
-        <>
-          <path d="M80 466L375 0M180 466L394 0M428 466L456 0M680 466L534 0M832 420L588 0M0 440L467 3L832 345M436 466L593 110L832 310" />
-          {Array.from({ length: 21 }, (_, i) => (
-            <path key={i} d={`M${70 + i * 38} 466L${375 + i * 11} 0`} />
-          ))}
-          {[60, 100, 161, 248, 360, 475].map((y) => (
-            <path key={y} d={`M0 ${y + 390}L480 ${y}L832 ${y + 250}`} />
-          ))}
-        </>
-      ) : (
-        <>
-          <path d="M427 850L432 822L508 772L519 716L844 420L853 423L1241 61L1774 343M1241 61V392L1774 557M1241 392L851 614V423M845 420V462L810 485V716M508 772L810 542M810 485V720L1071 616L1774 716M1071 616V681L1774 752M1071 681L534 841M810 720L429 850M1227 698V829M1060 540L1774 663M1060 540L863 629V700M1060 540V620" />
-          {Array.from({ length: 18 }, (_, i) => (
-            <path
-              key={i}
-              d={`M${856 + i * 50} ${633 - Math.min(i, 4) * 23 + Math.max(i - 4, 0) * 9}v83 M${50 + i * 32} ${885 - i * 3}L1774 ${859 - i * 3}`}
-            />
-          ))}
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <path
-              key={i}
-              d={`M851 ${423 + i * 38}L1241 ${61 + i * 66}L1774 ${343 + i * 43}`}
-            />
-          ))}
-        </>
-      )}
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <g
+          key={i}
+          transform={"translate(" + (-280 + i * 280) + " 0) skewX(-20)"}
+        >
+          <path d="M0 220h250v190H0zM0 315h250M125 220v190M62 220v190M188 220v190M0 268h250M0 363h250M125 410v130" />
+        </g>
+      ))}
     </svg>
   );
 }
-export function Blueprint({ tower = false }: { tower?: boolean }) {
+export function HSE() {
   return (
-    <section
-      id={tower ? "structure" : "blueprint"}
-      className={"plate gridpaper " + (tower ? "night" : "")}
-    >
-      <div className="spread">
-        <h2 className="label">
-          {tower ? "05 / Facade study" : "02 / From line to form"}
-        </h2>
-        <span>Study {tower ? "B" : "A"} — NTS</span>
-      </div>
-      <div className="sheet" style={{ aspectRatio: tower ? "832/466" : "2" }}>
-        <Drawing tower={tower} />
+    <section id="hse" className="safety">
+      <div className="inset">
         <img
-          src={tower ? "/images/spire.webp" : "/images/mass.webp"}
-          alt={
-            tower
-              ? "Vertical metal fins on a glazed tower"
-              : "Concrete pavilion in perspective"
-          }
-        />
-        <span className="measure">
-          ← &nbsp; {tower ? "Grid B–B" : "Section A–A"} &nbsp; →
-        </span>
-        <div className="cutline" aria-hidden="true" />
-        <input
-          className="wipe"
-          type="range"
-          min="0"
-          max="100"
-          defaultValue="100"
-          aria-label={
-            tower ? "Facade photograph reveal" : "Pavilion photograph reveal"
-          }
+          loading="lazy"
+          src="/images/inspection.webp"
+          alt="Engineers reviewing a solar array from the site perimeter"
         />
       </div>
-      <div className="spread">
-        <span>Concept illustration</span>
-        <button className="compare" aria-pressed="false">
-          Compare drawing ↔
-        </button>
+      <div>
+        <div className="label">HSE &amp; Quality</div>
+        <h2>
+          Our approach to <b>site delivery</b>
+        </h2>
+        {principles.map(([title, body], i) => (
+          <details key={title} open={i === 0}>
+            <summary>{title}</summary>
+            <p>{body}</p>
+          </details>
+        ))}
       </div>
     </section>
   );
 }
-
-export function Manifesto() {
+export function ServiceIndex() {
+  return (
+    <section id="services" className="divisions">
+      <div className="label">Our services</div>
+      <h2>
+        Two divisions. <b>One project team.</b>
+      </h2>
+      <p className="scope">{scope}</p>
+      <div className="divisionGrid">
+        {divisions.map((d, i) => (
+          <article key={d.title} id={"service-" + i}>
+            <div className="divisionImage">
+              <img
+                src={"/images/" + d.photo + ".webp"}
+                loading="lazy"
+                alt={d.alt}
+              />
+              <span>0{i + 1}</span>
+            </div>
+            <h3>{d.title}</h3>
+            <p>{d.summary}</p>
+            <ul>
+              {d.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <a className="textLink" href={"/contact#division-" + i}>
+              Enquire about this division <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+export function Manifesto({ full = false }: { full?: boolean }) {
   return (
     <section id="about" className="manifesto">
       <div className="inset">
         <img
-          src="/images/team.jpg"
-          alt="Engineers checking a construction drawing on site"
+          src="/images/inspection.webp"
+          alt="Site engineers reviewing solar installation plans"
         />
       </div>
       <div>
-        <div className="label">01 / About SOLVANTA</div>
+        <div className="label">About SOLVANTA</div>
         <h2>
-          A Contracting Partner Built on <b>Reliability.</b>
+          Engineering for <b>renewable energy</b> and infrastructure.
         </h2>
         <p>
-          {company} is a UAE-based contracting company focused on delivering
-          practical, dependable solutions across general contracting, civil
-          works and solar installation. We combine organised project delivery,
-          capable site teams and a commitment to safe, quality-conscious
-          execution.
+          {company} is a Dubai-based building contractor focused on renewable
+          energy, infrastructure and construction projects in the UAE.
         </p>
-        <div className="credentials">
-          Established in 2026 <span>Dubai, UAE</span>
-        </div>
+        <p>
+          Our Mechanical &amp; Electrical Installation and Civil Contracting
+          divisions welcome enquiries from solar EPC companies, contractors and
+          developers. Specialist work is subject to the required approvals.
+        </p>
+        {full ? (
+          <>
+            <p>
+              <strong>Company registration</strong>
+              <br />
+              {registration}
+            </p>
+            <p>
+              We focus on delivering dependable project solutions through
+              professional execution, skilled resources, effective coordination
+              and a strong commitment to health, safety, environmental
+              responsibility and quality.
+            </p>
+            <p>
+              With a forward-looking approach and a commitment to continuous
+              improvement, we aim to build lasting relationships with clients,
+              contractors, developers and business partners across the UAE.
+            </p>
+          </>
+        ) : (
+          <a className="profileLink" href="/about">
+            More about SOLVANTA <span aria-hidden="true">↗</span>
+          </a>
+        )}
+        <ProfileLink />
       </div>
     </section>
   );
 }
+const values = [
+  ["Integrity", "Building relationships through honesty and transparency."],
+  ["Safety", "Making health and safety a priority in every activity."],
+  ["Quality", "Maintaining high standards in workmanship and execution."],
+  [
+    "Reliability",
+    "Delivering commitments through responsible project management.",
+  ],
+  [
+    "Innovation",
+    "Embracing improved methods, technology and sustainable solutions.",
+  ],
+  [
+    "Accountability",
+    "Taking ownership of our responsibilities and performance.",
+  ],
+  [
+    "Continuous Improvement",
+    "Developing our people, processes and capabilities.",
+  ],
+];
 export function Overview() {
   return (
     <section className="overview">
       <div>
         <h2>Our Mission</h2>
         <p>
-          To deliver dependable contracting solutions through responsible
-          planning, professional coordination and quality-conscious execution.
+          To deliver reliable mechanical, electrical and civil contracting
+          solutions through skilled workmanship, professional project execution,
+          safe working practices and consistent quality.
         </p>
       </div>
       <div>
         <h2>Our Vision</h2>
         <p>
-          To become a trusted contracting partner contributing to sustainable
-          infrastructure and construction development in the UAE.
+          To become a trusted contracting partner in the UAE and regional
+          markets, recognised for technical capability, reliable delivery,
+          innovation and commitment to excellence.
         </p>
       </div>
-      <div>
-        <h2>Health, Safety & Environment</h2>
-        <p>
-          Our approach starts with risk assessment, clear site briefings and
-          appropriate personal protective equipment. Site teams review quality,
-          material handling and waste management as work progresses.
-        </p>
+      <div className="values">
+        <h2>Our Values</h2>
+        <dl>
+          {values.map(([title, description]) => (
+            <div key={title}>
+              <dt>{title}</dt>
+              <dd>{description}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
-      <div>
-        <h2>Company Credentials</h2>
+      <div className="commitment">
+        <h2>Our Commitment</h2>
         <p>
-          Trade Licence Number: 1675622
-          <br />
-          Issuing Authority: Dubai Department of Economy and Tourism.
+          At Solvanta, we believe successful projects are built on strong
+          foundations, technical competence and trust. We are committed to
+          working closely with our clients and partners to provide practical,
+          efficient and dependable contracting solutions.
         </p>
       </div>
     </section>

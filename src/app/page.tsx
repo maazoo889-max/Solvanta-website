@@ -1,5 +1,5 @@
-import { Blueprint, Manifesto } from "./sections";
-import { Gallery, ServiceIndex, Enquiry } from "./interactive";
+import { ServiceIndex, HSE, Manifesto, Overview } from "./sections";
+import { Gallery, Enquiry } from "./interactive";
 import { company, tagline } from "./data";
 export default function Home() {
   return (
@@ -9,8 +9,8 @@ export default function Home() {
           <div className="film">
             <img
               fetchPriority="high"
-              src="/images/hero.jpg"
-              alt="Tower crane over a reinforced concrete building under construction"
+              src="/images/pv-field.webp"
+              alt="Rows of photovoltaic modules on tracker structures in the desert"
             />
           </div>
         </div>
@@ -18,21 +18,28 @@ export default function Home() {
           <div>
             <div className="label">{company}</div>
             <h1 aria-label={tagline}>
-              <span>Building</span> <span>Excellence.</span>{" "}
-              <span>Delivering</span> <span>Reliability.</span>
+              <span>Building</span> <span>Foundations.</span>{" "}
+              <span>Powering</span> <span>Tomorrow.</span>
             </h1>
           </div>
           <p>
-            Dependable contracting, civil works and solar installation solutions
-            across the United Arab Emirates.
+            Solar and renewable energy installation, electrical infrastructure
+            and civil contracting across the UAE.
           </p>
         </div>
       </section>
-      <Manifesto />
       <ServiceIndex />
-      <Blueprint />
+      {process.env.SOLVANTA_STANDALONE === "true" ? (
+        <>
+          <Manifesto full />
+          <Overview />
+        </>
+      ) : (
+        <Manifesto />
+      )}
+
       <Gallery />
-      <Blueprint tower />
+      <HSE />
       <Enquiry />
     </>
   );
