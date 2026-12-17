@@ -2,14 +2,16 @@
   box-sizing: border-box;
 }
 :root {
-  --navy: #062b49;
-  --metallic: #08669d;
-  --green: #58a600;
-  --lime: #8cd600;
-  --dark: #031c30;
+  /* Swatches sampled from the lettering, emblem, arc and highlights. */
+  --navy: #022954;
+  --metallic: #165f96;
+  --green: #469a04;
+  --lime: #8ed105;
+  --dark: #021734;
   --white: #ffffff;
   --grey: #f5f7fa;
-  --green-text: color-mix(in srgb, var(--green) 66%, var(--dark));
+  /* Use the deeper green of the emblem for text on light surfaces. */
+  --green-text: #196804;
   --rule: color-mix(in srgb, var(--metallic) 21%, transparent);
   --edge: max(5.5vw, calc((100vw - 1520px) / 2));
   --header: 86px;
@@ -80,7 +82,7 @@ h3,
 strong {
   font-family: var(--heading), sans-serif;
   letter-spacing: -0.046em;
-  font-weight: 750;
+  font-weight: 800;
   line-height: 1.05;
 }
 h2 {
@@ -145,6 +147,11 @@ header,
   color: var(--metallic);
   gap: 12px;
 }
+h2.label {
+  font-family: var(--heading), sans-serif;
+  font-weight: 800;
+  color: var(--navy);
+}
 .label:before {
   content: "";
   width: 46px;
@@ -186,10 +193,25 @@ header,
   justify-content: center;
   background: var(--white);
 }
-.logo {
+.company-logo {
+  display: block;
+  position: relative;
   width: clamp(155px, 14vw, 196px);
-  height: 60px;
+}
+.logo {
+  width: 100%;
+  height: auto;
   object-fit: contain;
+}
+.company-suffix {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  fill: var(--navy);
+  font:
+    800 88px var(--heading),
+    sans-serif;
+  pointer-events: none;
 }
 .intro {
   position: fixed;
@@ -227,9 +249,8 @@ header,
   padding: 22px 36px;
   animation: rise 0.73s both;
 }
-.intro .logo {
+.intro .company-logo {
   width: min(54vw, 340px);
-  height: auto;
 }
 .intro button {
   position: absolute;
@@ -495,7 +516,7 @@ form {
   border-top: 1px solid var(--rule);
   position: relative;
   font-size: clamp(23px, 2.8vw, 52px);
-  font-weight: 650;
+  font-weight: 800;
 }
 .service:last-child {
   border-bottom: 1px solid var(--rule);
@@ -514,6 +535,9 @@ form {
   transform: scaleX(1);
 }
 .service[aria-pressed="true"] {
+  color: var(--navy);
+}
+.service[aria-pressed="true"] span {
   color: var(--green-text);
 }
 .service span {

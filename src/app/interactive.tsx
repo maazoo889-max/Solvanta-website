@@ -51,7 +51,7 @@ export function Navigation() {
         if (!e.currentTarget.contains(e.relatedTarget)) set(false);
       }}
     >
-      <a className="brand" href="/" aria-label="SOLVANTA home">
+      <a className="brand" href="/" aria-label={company + " home"}>
         <Logo />
       </a>
       <button

@@ -1,7 +1,21 @@
 import { company, contact } from "./data";
 export function Logo() {
   return (
-    <img className="logo" alt={company} src="/logo.webp" fetchPriority="high" />
+    <span className="company-logo">
+      <img
+        className="logo"
+        alt={company}
+        src="/logo.webp"
+        width={1600}
+        height={533}
+        fetchPriority="high"
+      />
+      <svg className="company-suffix" viewBox="0 0 1600 533" aria-hidden="true">
+        <text x="460" y="468" textLength="1070" lengthAdjust="spacing">
+          CONTRACTING L.L.C.
+        </text>
+      </svg>
+    </span>
   );
 }
 export function Address() {

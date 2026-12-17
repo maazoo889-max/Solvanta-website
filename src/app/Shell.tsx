@@ -15,7 +15,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       <footer>
         <div className="footerGrid">
           <div>
-            <a className="brand" href="/" aria-label="SOLVANTA home">
+            <a className="brand" href="/" aria-label={company + " home"}>
               <Logo />
             </a>
             <p>{tagline}</p>
