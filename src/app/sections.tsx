@@ -1,10 +1,5 @@
-import {
-  company,
-  contact,
-  principles,
-  divisions,
-  scope,
-} from "./data";
+import ServiceImage from "./ServiceImage";
+import { company, contact, principles, divisions, scope } from "./data";
 export function Logo() {
   return (
     <span className="company-logo">
@@ -77,10 +72,9 @@ export function HSE() {
   return (
     <section id="hse" className="safety">
       <div className="inset">
-        <img
-          loading="lazy"
-          src="/images/inspection.webp"
-          alt="Engineers reviewing a solar array from the site perimeter"
+        <ServiceImage
+          photo="torque-verification"
+          alt="SOLVANTA installer using a torque wrench on a solar support"
         />
       </div>
       <div>
@@ -110,18 +104,21 @@ export function ServiceIndex() {
         {divisions.map((d, i) => (
           <article key={d.title} id={"service-" + i}>
             <div className="divisionImage">
-              <img
-                src={"/images/" + d.photo + ".webp"}
-                loading="lazy"
-                alt={d.alt}
-              />
+              <ServiceImage photo={d.photo} alt={d.alt} />
               <span>0{i + 1}</span>
             </div>
             <h3>{d.title}</h3>
             <p>{d.summary}</p>
-            <ul>
-              {d.items.map((item) => (
-                <li key={item}>{item}</li>
+            <ul className={i === 0 ? "installationCards" : "civilCards"}>
+              {d.items.map(({ title, photo, alt }) => (
+                <li key={photo}>
+                  <ServiceImage
+                    photo={photo}
+                    alt={alt}
+                    sizes="(max-width: 480px) 90vw, (max-width: 740px) 44vw, 22vw"
+                  />
+                  {title}
+                </li>
               ))}
             </ul>
             <a className="textLink" href={"/contact#division-" + i}>
@@ -137,9 +134,9 @@ export function Manifesto({ full = false }: { full?: boolean }) {
   return (
     <section id="about" className="manifesto">
       <div className="inset">
-        <img
-          src="/images/inspection.webp"
-          alt="Site engineers reviewing solar installation plans"
+        <ServiceImage
+          photo="solar-tracker-installation"
+          alt="SOLVANTA installer securing a solar tracker bearing"
         />
       </div>
       <div>

@@ -4,6 +4,7 @@ import {
   readFile,
   writeFile,
   copyFile,
+  cp,
   mkdir,
   readdir,
 } from "node:fs/promises";
@@ -25,6 +26,7 @@ const options = {
           return {
             loader: "tsx",
             contents: source
+              .replace('import Image from "next/image";', '')
               .replace(
                 'import { usePathname } from "next/navigation";',
                 'const usePathname=()=>"/";',
@@ -67,6 +69,7 @@ await build({
   ),
 });
 await mkdir("../images", { recursive: true });
+await cp("public/images/services", "../images/services", { recursive: true });
 for(const name of await readdir("public/images")) if(/\.(webp|jpg)$/.test(name))await copyFile("public/images/"+name,"../images/"+name);
 await copyFile("public/logo.webp","../images/logo.webp");
 await copyFile("public/company-profile.pdf","../company-profile.pdf");

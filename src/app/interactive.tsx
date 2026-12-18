@@ -1,4 +1,5 @@
 "use client";
+import ServiceImage from "./ServiceImage";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { company, divisions, works, contact } from "./data";
@@ -98,10 +99,7 @@ export function Gallery() {
       <div className="track">
         {works.map(([title, img, type], i) => (
           <article className="frame" key={title}>
-            <img
-              src={"/images/" + img + ".webp"}
-              alt={title + " illustration"}
-            />
+            <ServiceImage photo={img} alt={title + " illustration"} />
             <div className="frameText">
               <small>Sample / {type}</small>
               <h3>{title}</h3>
@@ -142,8 +140,9 @@ export function Gallery() {
         }}
       >
         <div key={current} aria-live="polite">
-          <img
-            src={"/images/" + item[1] + ".webp"}
+          <ServiceImage
+            photo={item[1]}
+            sizes="90vw"
             alt={item[0] + " concept"}
           />
           <small>Illustration / {item[2]}</small>

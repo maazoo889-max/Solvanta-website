@@ -1,3 +1,4 @@
+import ServiceImage from "./ServiceImage";
 import { ServiceIndex, HSE, Manifesto, Overview } from "./sections";
 import { Gallery, Enquiry } from "./interactive";
 import { company, tagline } from "./data";
@@ -7,10 +8,11 @@ export default function Home() {
       <section className="hero" id="home">
         <div className="depth">
           <div className="film">
-            <img
-              fetchPriority="high"
-              src="/images/pv-field.webp"
-              alt="Rows of photovoltaic modules on tracker structures in the desert"
+            <ServiceImage
+              hero
+              sizes="100vw"
+              photo="pv-module-installation"
+              alt="Two SOLVANTA installers aligning a photovoltaic module on steel rails"
             />
           </div>
         </div>
