@@ -598,6 +598,9 @@ footer h2 {
   margin: 15px 0 30px;
   max-width: 13em;
 }
+.frame:first-child h3 {
+  text-wrap: balance;
+}
 .frame strong {
   font-size: 13vw;
   font-weight: 450;

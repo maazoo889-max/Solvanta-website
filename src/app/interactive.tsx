@@ -146,8 +146,10 @@ export function Gallery() {
             alt={item[0] + " concept"}
           />
           <small>Illustration / {item[2]}</small>
-          <h3 id="studyTitle">{item[0]}</h3>
-          <p>{item[3]}</p>
+          <h3 id="studyTitle">{item[4] ?? item[0]}</h3>
+          {item[3].split("\n\n").map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </div>
         <button
           aria-label="Close preview"
