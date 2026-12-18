@@ -1,7 +1,7 @@
 import { Navigation, Entrance } from "./interactive";
 import Motion from "./motion";
 import { Logo, Address, ProfileLink } from "./sections";
-import { company, tagline, divisions } from "./data";
+import { company, tagline, divisions, registration } from "./data";
 export default function Shell({ children }: { children: React.ReactNode }) {
   return (
     <>
@@ -41,6 +41,17 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           <div>
             <h2>Dubai Office</h2>
             <Address />
+          </div>
+          <div className="registration">
+            <h2>Company Registration</h2>
+            <dl>
+              {registration.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}:</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
         <small className="photoNote">

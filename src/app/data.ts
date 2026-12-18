@@ -6,8 +6,12 @@ export const contact = {
   office: "Office SM1-07, Port Saeed, Deira, Dubai, United Arab Emirates.",
   whatsapp: "",
 };
-export const registration =
-  "Dubai Department of Economy and Tourism · Commercial licence 1675622 · Building Contracting · Expiry 9 December 2027";
+export const registration = [
+  ["Registered Authority", "Dubai Department of Economy and Tourism"],
+  ["Commercial Licence No.", "1675622"],
+  ["Licensed Activity", "Building Contracting"],
+  ["Licence Expiry", "9 December 2027"],
+];
 export const scope =
   "Our Dubai commercial licence lists Building Contracting. The work packages below are open for enquiry and subject to confirmation of the required licences and project approvals.";
 export const divisions = [

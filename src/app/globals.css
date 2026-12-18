@@ -751,8 +751,29 @@ footer p {
   margin-top: 20px;
 }
 .footerGrid {
-  grid-template-columns: 1.1fr 0.7fr 1.15fr 1fr;
-  gap: 4vw;
+  grid-template-columns: 1.1fr 0.7fr 1fr 1fr 1.15fr;
+  gap: 2vw;
+}
+.registration dl {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  line-height: 1.5;
+}
+.registration dt {
+  font-weight: 600;
+}
+.registration dd {
+  margin: 0;
+}
+@media (min-width: 621px) and (max-width: 1250px) {
+  .footerGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 4vw;
+  }
+  .footerGrid > :first-child {
+    grid-column: 1 / -1;
+  }
 }
 footer h2 {
   letter-spacing: -0.02em;
@@ -794,9 +815,6 @@ footer a:hover,
   }
 }
 @media (max-width: 1060px) {
-  .footerGrid {
-    grid-template-columns: 1fr 1fr;
-  }
   .heroCopy {
     display: block;
   }

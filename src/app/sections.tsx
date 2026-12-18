@@ -4,7 +4,6 @@ import {
   principles,
   divisions,
   scope,
-  registration,
 } from "./data";
 export function Logo() {
   return (
@@ -160,11 +159,6 @@ export function Manifesto({ full = false }: { full?: boolean }) {
         {full ? (
           <>
             <p>
-              <strong>Company registration</strong>
-              <br />
-              {registration}
-            </p>
-            <p>
               We focus on delivering dependable project solutions through
               professional execution, skilled resources, effective coordination
               and a strong commitment to health, safety, environmental
@@ -187,8 +181,11 @@ export function Manifesto({ full = false }: { full?: boolean }) {
   );
 }
 const values = [
+  [
+    "Safety First",
+    "Making health, safety and well-being our highest priority in every activity, operation and project.",
+  ],
   ["Integrity", "Building relationships through honesty and transparency."],
-  ["Safety", "Making health and safety a priority in every activity."],
   ["Quality", "Maintaining high standards in workmanship and execution."],
   [
     "Reliability",
@@ -201,10 +198,6 @@ const values = [
   [
     "Accountability",
     "Taking ownership of our responsibilities and performance.",
-  ],
-  [
-    "Continuous Improvement",
-    "Developing our people, processes and capabilities.",
   ],
 ];
 export function Overview() {
