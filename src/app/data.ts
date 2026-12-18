@@ -138,15 +138,15 @@ export const works = [
 ];
 export const principles = [
   [
-    "Health & safety",
-    "Identify task hazards, assess risks and agree work controls before mobilisation. Brief crews on site rules, protective equipment and how to report concerns.",
+    "Health & Safety",
+    "Safety is at the heart of everything we do. We are committed to achieving the highest standards of occupational health and safety across all our projects through proactive risk management, strict implementation of safety procedures, competent supervision and continuous workforce awareness. We strive to prevent accidents, protect lives and ensure a safe working environment for our employees, clients, subcontractors and all stakeholders, in full compliance with applicable UAE HSE regulations and industry standards.",
   ],
   [
-    "Environmental responsibility",
-    "Plan material storage, waste segregation and dust control around the site’s environmental requirements.",
+    "Environmental Responsibility",
+    "We are committed to delivering our projects in an environmentally responsible and sustainable manner. Our approach focuses on pollution prevention, efficient resource utilisation, responsible waste management and minimising environmental impacts throughout our operations. We promote environmentally conscious practices in compliance with applicable UAE environmental regulations and project requirements.",
   ],
   [
-    "Quality assurance",
-    "Agree inspection points with the project team. Review drawings, verify installation details such as bolt torque, and document outstanding work before handover.",
+    "Quality Assurance",
+    "Quality is fundamental to every project we undertake. We maintain a strong commitment to delivering works that meet approved specifications, contractual requirements and recognised industry standards. Through systematic quality planning, inspections, competent supervision and continuous improvement, we ensure consistency, reliability and excellence in every stage of project execution.",
   ],
 ];
