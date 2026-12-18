@@ -601,6 +601,11 @@ footer h2 {
 .frame:first-child h3 {
   text-wrap: balance;
 }
+@media (max-width: 620px) {
+  .frame:first-child h3 {
+    font-size: min(10vw, max(32px, 9svh - 20px));
+  }
+}
 .frame strong {
   font-size: 13vw;
   font-weight: 450;

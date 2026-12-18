@@ -111,7 +111,7 @@ export const divisions = [
 ];
 export const works = [
   [
-    "Solar Installation & Renewable Energy",
+    "Solar Installation & Renewable Energy Solutions",
     "pv-module-installation",
     "Renewable energy",
     "SOLVANTA CONTRACTING L.L.C provides comprehensive solar photovoltaic (PV) installation services for utility-scale solar parks, commercial and industrial solar projects. Our scope covers mechanical tracker installation, solar module installation, electrical installation, cable management, earthing systems, testing, commissioning support and associated civil works.\n\nWe undertake installation activities with a strong focus on safety, quality, productivity and project delivery, ensuring compliance with applicable project specifications, approved drawings and industry standards.",
